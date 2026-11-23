@@ -6,3 +6,4 @@ dim_feedforward = 512
 dropout = 0.1
 max_seq_len = 64
 batch_first = True
+learning_rate = 0.001

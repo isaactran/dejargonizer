@@ -1,0 +1,107 @@
+import os
+import tempfile
+
+import torch
+from torch.nn import functional as F
+
+from src import config
+from src.dataset import collate_batch, encode_pair, read_jsonl
+from src.decoder import Decoder
+from src.encoder import Encoder
+from src.tokenizer_utils import get_vocab_info, load_tokenizer, train_tokenizer
+from src.translate import greedy_decode
+from src.transformer import Seq2SeqTransformer
+
+
+def shift_target(tgt_tokens):
+    tgt_input_tokens = tgt_tokens[:, :-1]
+    tgt_output_tokens = tgt_tokens[:, 1:]
+    return tgt_input_tokens, tgt_output_tokens
+
+
+def compute_loss(logits, tgt_output_tokens, pad_id):
+    vocab_size = logits.shape[-1]
+    # cross_entropy wants one row per token, so [B, T, vocab_size] becomes [B*T, vocab_size].
+    return F.cross_entropy(
+        logits.reshape(-1, vocab_size),
+        tgt_output_tokens.reshape(-1),
+        ignore_index=pad_id,
+    )
+
+
+def train_step(model, optimizer, src_tokens, tgt_tokens, pad_id):
+    model.train()
+    tgt_input_tokens, tgt_output_tokens = shift_target(tgt_tokens)
+
+    logits = model(src_tokens, tgt_input_tokens)
+    loss = compute_loss(logits, tgt_output_tokens, pad_id)
+
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    return loss.item()
+
+
+def run_ten_pair_experiment(
+    pairs_path="data/ten_pairs.jsonl",
+    results_path="results/ten_pairs_experiment.txt",
+    num_steps=300,
+):
+    torch.manual_seed(0)
+    pairs = read_jsonl(pairs_path)
+
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        model_prefix = os.path.join(tmp_dir, "tokenizer")
+        train_tokenizer(pairs_path, model_prefix, vocab_size=4000)
+        tokenizer = load_tokenizer(model_prefix + ".model")
+    info = get_vocab_info(tokenizer)
+
+    encoded_pairs = [encode_pair(pair, tokenizer) for pair in pairs]
+    src_tokens, tgt_tokens = collate_batch(encoded_pairs, info["pad_id"])
+
+    model = Seq2SeqTransformer(
+        info["vocab_size"],
+        info["pad_id"],
+        Encoder(info["vocab_size"]),
+        Decoder(info["vocab_size"]),
+    )
+    optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate)
+
+    lines = [
+        f"Ten pair experiment: {len(pairs)} pairs, {num_steps} steps, "
+        f"learning_rate {config.learning_rate}, vocab_size {info['vocab_size']}",
+        "",
+        "Loss per step:",
+    ]
+    for step in range(1, num_steps + 1):
+        loss = train_step(model, optimizer, src_tokens, tgt_tokens, info["pad_id"])
+        lines.append(f"step {step}: loss {loss:.4f}")
+        if step % 25 == 0:
+            print(f"step {step}: loss {loss:.4f}")
+
+    lines.append("")
+    lines.append("Greedy decoding on the same 10 pairs:")
+    num_correct = 0
+    for pair in pairs:
+        output = greedy_decode(model, tokenizer, pair["source"])
+        is_correct = output == pair["target"]
+        if is_correct:
+            num_correct += 1
+        lines.append("")
+        lines.append(f"source:   {pair['source']}")
+        lines.append(f"expected: {pair['target']}")
+        lines.append(f"got:      {output}")
+        lines.append(f"match:    {is_correct}")
+
+    lines.append("")
+    lines.append(f"Exact matches: {num_correct} out of {len(pairs)}")
+    print(f"Exact matches: {num_correct} out of {len(pairs)}")
+
+    os.makedirs(os.path.dirname(results_path), exist_ok=True)
+    with open(results_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"Saved to {results_path}")
+
+
+if __name__ == "__main__":
+    run_ten_pair_experiment()
