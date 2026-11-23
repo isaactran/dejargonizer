@@ -1,17 +1,19 @@
 import torch
 import torch.nn as nn
 
+from src import config
+
 
 class Encoder(nn.Module):
     def __init__(
         self,
         vocab_size: int,
-        d_model: int = 128,
-        nhead: int = 4,
-        num_encoder_layers: int = 2,
-        dim_feedforward: int = 512,
-        dropout: float = 0.1,
-        max_seq_len: int = 64,
+        d_model: int = config.d_model,
+        nhead: int = config.nhead,
+        num_encoder_layers: int = config.num_encoder_layers,
+        dim_feedforward: int = config.dim_feedforward,
+        dropout: float = config.dropout,
+        max_seq_len: int = config.max_seq_len,
     ):
         super().__init__()
         self.max_seq_len = max_seq_len
@@ -38,7 +40,7 @@ class Encoder(nn.Module):
             nhead=nhead,
             dim_feedforward=dim_feedforward,
             dropout=dropout,
-            batch_first=True,
+            batch_first=config.batch_first,
         )
         self.transformer_encoder = nn.TransformerEncoder(
             encoder_layer,
