@@ -2,6 +2,8 @@ import torch
 from torch import nn
 
 from src import config
+from src.decoder import Decoder
+from src.encoder import Encoder
 from src.transformer import Seq2SeqTransformer, make_causal_mask
 
 PAD_ID = 0
@@ -102,3 +104,16 @@ def test_forward_builds_and_passes_masks():
     assert torch.equal(model.decoder.received_tgt_key_padding_mask, expected_tgt_padding)
     assert torch.equal(model.decoder.received_tgt_mask, make_causal_mask(3))
     assert model.decoder.received_memory.shape == (2, 4, config.d_model)
+
+
+def test_forward_with_real_encoder_and_decoder():
+    model = Seq2SeqTransformer(VOCAB_SIZE, PAD_ID, Encoder(VOCAB_SIZE), Decoder(VOCAB_SIZE))
+    src_tokens = torch.randint(1, VOCAB_SIZE, (2, 10))
+    tgt_input_tokens = torch.randint(1, VOCAB_SIZE, (2, 6))
+    src_tokens[1, 7:] = PAD_ID
+    tgt_input_tokens[1, 4:] = PAD_ID
+
+    logits = model(src_tokens, tgt_input_tokens)
+
+    assert logits.shape == (2, 6, VOCAB_SIZE)
+    assert torch.isfinite(logits).all()
