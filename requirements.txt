@@ -1,0 +1,3 @@
+torch==2.15.0
+sentencepiece==0.2.3
+pytest==9.2.0
