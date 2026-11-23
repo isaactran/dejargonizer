@@ -10,6 +10,17 @@ class Decoder(nn.Module):
         self.position_embedding = nn.Embedding(config.max_seq_len, config.d_model)
         self.dropout = nn.Dropout(config.dropout)
 
+        decoder_layer = nn.TransformerDecoderLayer(
+            d_model=config.d_model,
+            nhead=config.nhead,
+            dim_feedforward=config.dim_feedforward,
+            dropout=config.dropout,
+            batch_first=config.batch_first,
+        )
+        self.transformer_decoder = nn.TransformerDecoder(
+            decoder_layer, num_layers=config.num_decoder_layers
+        )
+
     def forward(
         self,
         tgt_tokens,
@@ -25,4 +36,12 @@ class Decoder(nn.Module):
             )
         positions = torch.arange(T, device=tgt_tokens.device)
         x = self.token_embedding(tgt_tokens) + self.position_embedding(positions)
-        return self.dropout(x)
+        x = self.dropout(x)
+
+        return self.transformer_decoder(
+            x,
+            memory,
+            tgt_mask=tgt_mask,
+            tgt_key_padding_mask=tgt_key_padding_mask,
+            memory_key_padding_mask=memory_key_padding_mask,
+        )
