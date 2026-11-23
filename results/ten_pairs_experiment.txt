@@ -1,0 +1,357 @@
+Ten pair experiment: 10 pairs, 300 steps, learning_rate 0.001, vocab_size 142
+
+Loss per step:
+step 1: loss 5.1525
+step 2: loss 4.5893
+step 3: loss 4.3226
+step 4: loss 4.1389
+step 5: loss 4.0027
+step 6: loss 3.8351
+step 7: loss 3.6784
+step 8: loss 3.4888
+step 9: loss 3.3344
+step 10: loss 3.1540
+step 11: loss 3.0028
+step 12: loss 2.8624
+step 13: loss 2.7322
+step 14: loss 2.5900
+step 15: loss 2.4424
+step 16: loss 2.3096
+step 17: loss 2.1908
+step 18: loss 2.0729
+step 19: loss 1.9420
+step 20: loss 1.8446
+step 21: loss 1.7401
+step 22: loss 1.6348
+step 23: loss 1.5182
+step 24: loss 1.4291
+step 25: loss 1.3387
+step 26: loss 1.2536
+step 27: loss 1.1806
+step 28: loss 1.0998
+step 29: loss 1.0327
+step 30: loss 0.9603
+step 31: loss 0.8881
+step 32: loss 0.8215
+step 33: loss 0.7567
+step 34: loss 0.6945
+step 35: loss 0.6587
+step 36: loss 0.5920
+step 37: loss 0.5643
+step 38: loss 0.5082
+step 39: loss 0.4650
+step 40: loss 0.4371
+step 41: loss 0.4097
+step 42: loss 0.3668
+step 43: loss 0.3560
+step 44: loss 0.3193
+step 45: loss 0.2976
+step 46: loss 0.2720
+step 47: loss 0.2481
+step 48: loss 0.2309
+step 49: loss 0.2161
+step 50: loss 0.1958
+step 51: loss 0.1893
+step 52: loss 0.1808
+step 53: loss 0.1559
+step 54: loss 0.1507
+step 55: loss 0.1371
+step 56: loss 0.1304
+step 57: loss 0.1239
+step 58: loss 0.1188
+step 59: loss 0.1123
+step 60: loss 0.1044
+step 61: loss 0.0945
+step 62: loss 0.0927
+step 63: loss 0.0893
+step 64: loss 0.0891
+step 65: loss 0.0836
+step 66: loss 0.0808
+step 67: loss 0.0726
+step 68: loss 0.0714
+step 69: loss 0.0655
+step 70: loss 0.0646
+step 71: loss 0.0623
+step 72: loss 0.0617
+step 73: loss 0.0587
+step 74: loss 0.0544
+step 75: loss 0.0558
+step 76: loss 0.0518
+step 77: loss 0.0492
+step 78: loss 0.0486
+step 79: loss 0.0487
+step 80: loss 0.0455
+step 81: loss 0.0444
+step 82: loss 0.0428
+step 83: loss 0.0418
+step 84: loss 0.0419
+step 85: loss 0.0429
+step 86: loss 0.0390
+step 87: loss 0.0377
+step 88: loss 0.0383
+step 89: loss 0.0359
+step 90: loss 0.0358
+step 91: loss 0.0364
+step 92: loss 0.0346
+step 93: loss 0.0324
+step 94: loss 0.0329
+step 95: loss 0.0336
+step 96: loss 0.0299
+step 97: loss 0.0312
+step 98: loss 0.0301
+step 99: loss 0.0277
+step 100: loss 0.0285
+step 101: loss 0.0278
+step 102: loss 0.0290
+step 103: loss 0.0271
+step 104: loss 0.0247
+step 105: loss 0.0268
+step 106: loss 0.0257
+step 107: loss 0.0248
+step 108: loss 0.0238
+step 109: loss 0.0235
+step 110: loss 0.0239
+step 111: loss 0.0244
+step 112: loss 0.0232
+step 113: loss 0.0232
+step 114: loss 0.0229
+step 115: loss 0.0227
+step 116: loss 0.0220
+step 117: loss 0.0209
+step 118: loss 0.0218
+step 119: loss 0.0228
+step 120: loss 0.0210
+step 121: loss 0.0206
+step 122: loss 0.0214
+step 123: loss 0.0191
+step 124: loss 0.0196
+step 125: loss 0.0197
+step 126: loss 0.0200
+step 127: loss 0.0187
+step 128: loss 0.0193
+step 129: loss 0.0191
+step 130: loss 0.0185
+step 131: loss 0.0180
+step 132: loss 0.0188
+step 133: loss 0.0182
+step 134: loss 0.0179
+step 135: loss 0.0175
+step 136: loss 0.0191
+step 137: loss 0.0167
+step 138: loss 0.0188
+step 139: loss 0.0172
+step 140: loss 0.0169
+step 141: loss 0.0158
+step 142: loss 0.0167
+step 143: loss 0.0180
+step 144: loss 0.0157
+step 145: loss 0.0156
+step 146: loss 0.0155
+step 147: loss 0.0155
+step 148: loss 0.0149
+step 149: loss 0.0159
+step 150: loss 0.0149
+step 151: loss 0.0161
+step 152: loss 0.0154
+step 153: loss 0.0148
+step 154: loss 0.0147
+step 155: loss 0.0148
+step 156: loss 0.0144
+step 157: loss 0.0142
+step 158: loss 0.0138
+step 159: loss 0.0139
+step 160: loss 0.0139
+step 161: loss 0.0130
+step 162: loss 0.0131
+step 163: loss 0.0129
+step 164: loss 0.0126
+step 165: loss 0.0135
+step 166: loss 0.0127
+step 167: loss 0.0125
+step 168: loss 0.0131
+step 169: loss 0.0123
+step 170: loss 0.0125
+step 171: loss 0.0115
+step 172: loss 0.0128
+step 173: loss 0.0122
+step 174: loss 0.0125
+step 175: loss 0.0120
+step 176: loss 0.0117
+step 177: loss 0.0122
+step 178: loss 0.0118
+step 179: loss 0.0112
+step 180: loss 0.0109
+step 181: loss 0.0106
+step 182: loss 0.0112
+step 183: loss 0.0112
+step 184: loss 0.0112
+step 185: loss 0.0106
+step 186: loss 0.0106
+step 187: loss 0.0107
+step 188: loss 0.0103
+step 189: loss 0.0109
+step 190: loss 0.0099
+step 191: loss 0.0105
+step 192: loss 0.0104
+step 193: loss 0.0109
+step 194: loss 0.0102
+step 195: loss 0.0102
+step 196: loss 0.0107
+step 197: loss 0.0094
+step 198: loss 0.0103
+step 199: loss 0.0095
+step 200: loss 0.0093
+step 201: loss 0.0093
+step 202: loss 0.0096
+step 203: loss 0.0101
+step 204: loss 0.0092
+step 205: loss 0.0090
+step 206: loss 0.0098
+step 207: loss 0.0097
+step 208: loss 0.0096
+step 209: loss 0.0091
+step 210: loss 0.0089
+step 211: loss 0.0092
+step 212: loss 0.0090
+step 213: loss 0.0086
+step 214: loss 0.0082
+step 215: loss 0.0083
+step 216: loss 0.0085
+step 217: loss 0.0082
+step 218: loss 0.0083
+step 219: loss 0.0082
+step 220: loss 0.0082
+step 221: loss 0.0079
+step 222: loss 0.0081
+step 223: loss 0.0083
+step 224: loss 0.0078
+step 225: loss 0.0077
+step 226: loss 0.0076
+step 227: loss 0.0078
+step 228: loss 0.0078
+step 229: loss 0.0075
+step 230: loss 0.0077
+step 231: loss 0.0074
+step 232: loss 0.0082
+step 233: loss 0.0077
+step 234: loss 0.0075
+step 235: loss 0.0073
+step 236: loss 0.0072
+step 237: loss 0.0073
+step 238: loss 0.0075
+step 239: loss 0.0072
+step 240: loss 0.0074
+step 241: loss 0.0074
+step 242: loss 0.0067
+step 243: loss 0.0071
+step 244: loss 0.0074
+step 245: loss 0.0071
+step 246: loss 0.0069
+step 247: loss 0.0068
+step 248: loss 0.0072
+step 249: loss 0.0066
+step 250: loss 0.0065
+step 251: loss 0.0070
+step 252: loss 0.0068
+step 253: loss 0.0066
+step 254: loss 0.0071
+step 255: loss 0.0065
+step 256: loss 0.0066
+step 257: loss 0.0066
+step 258: loss 0.0061
+step 259: loss 0.0061
+step 260: loss 0.0066
+step 261: loss 0.0066
+step 262: loss 0.0059
+step 263: loss 0.0064
+step 264: loss 0.0062
+step 265: loss 0.0063
+step 266: loss 0.0066
+step 267: loss 0.0061
+step 268: loss 0.0061
+step 269: loss 0.0065
+step 270: loss 0.0060
+step 271: loss 0.0061
+step 272: loss 0.0060
+step 273: loss 0.0061
+step 274: loss 0.0057
+step 275: loss 0.0059
+step 276: loss 0.0058
+step 277: loss 0.0057
+step 278: loss 0.0059
+step 279: loss 0.0056
+step 280: loss 0.0058
+step 281: loss 0.0057
+step 282: loss 0.0059
+step 283: loss 0.0055
+step 284: loss 0.0059
+step 285: loss 0.0056
+step 286: loss 0.0055
+step 287: loss 0.0057
+step 288: loss 0.0057
+step 289: loss 0.0054
+step 290: loss 0.0051
+step 291: loss 0.0052
+step 292: loss 0.0056
+step 293: loss 0.0052
+step 294: loss 0.0055
+step 295: loss 0.0051
+step 296: loss 0.0052
+step 297: loss 0.0055
+step 298: loss 0.0050
+step 299: loss 0.0053
+step 300: loss 0.0052
+
+Greedy decoding on the same 10 pairs:
+
+source:   The server is experiencing elevated latency.
+expected: The server is responding more slowly than usual.
+got:      The server is responding more slowly than usual.
+match:    True
+
+source:   The application encountered a deadlock during concurrent execution.
+expected: The application got stuck because operations were waiting for each other.
+got:      The application got stuck because operations were waiting for each other.
+match:    True
+
+source:   The database query returned a null reference exception.
+expected: The database search failed because something was missing.
+got:      The database search failed because something was missing.
+match:    True
+
+source:   The cache was invalidated after the deployment.
+expected: The saved data was cleared after the update.
+got:      The saved data was cleared after the update.
+match:    True
+
+source:   The function has exponential time complexity.
+expected: The function gets very slow as the input grows.
+got:      The function gets very slow as the input grows.
+match:    True
+
+source:   The network packet was dropped due to congestion.
+expected: The message was lost because the network was too busy.
+got:      The message was lost because the network was too busy.
+match:    True
+
+source:   The process was terminated after a memory leak.
+expected: The program was stopped because it kept using more memory.
+got:      The program was stopped because it kept using more memory.
+match:    True
+
+source:   The algorithm converges after several iterations.
+expected: The method settles on an answer after a few tries.
+got:      The method settles on an answer after a few tries.
+match:    True
+
+source:   The API request was throttled by the rate limiter.
+expected: The request was slowed down because too many were sent.
+got:      The request was slowed down because too many were sent.
+match:    True
+
+source:   The model overfits the training data.
+expected: The model memorizes the examples instead of learning.
+got:      The model memorizes the examples instead of learning.
+match:    True
+
+Exact matches: 10 out of 10

@@ -1,0 +1,10 @@
+{"source": "The server is experiencing elevated latency.", "target": "The server is responding more slowly than usual."}
+{"source": "The application encountered a deadlock during concurrent execution.", "target": "The application got stuck because operations were waiting for each other."}
+{"source": "The database query returned a null reference exception.", "target": "The database search failed because something was missing."}
+{"source": "The cache was invalidated after the deployment.", "target": "The saved data was cleared after the update."}
+{"source": "The function has exponential time complexity.", "target": "The function gets very slow as the input grows."}
+{"source": "The network packet was dropped due to congestion.", "target": "The message was lost because the network was too busy."}
+{"source": "The process was terminated after a memory leak.", "target": "The program was stopped because it kept using more memory."}
+{"source": "The algorithm converges after several iterations.", "target": "The method settles on an answer after a few tries."}
+{"source": "The API request was throttled by the rate limiter.", "target": "The request was slowed down because too many were sent."}
+{"source": "The model overfits the training data.", "target": "The model memorizes the examples instead of learning."}
