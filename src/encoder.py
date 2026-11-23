@@ -16,14 +16,23 @@ class Encoder(nn.Module):
         super().__init__()
         self.max_seq_len = max_seq_len
 
-        # 1. Token embedding: converts token IDs into 128-dim vectors
+        # A lookup table that maps every word ID in the vocabulary to a 128-number vector
+        # Turning random ID into 128-number vectors lets the neural network learn 
+        # relationships and similarities between words during training.
         self.token_embedding = nn.Embedding(vocab_size, d_model)
 
-        # 2. Positional embedding: learns a 128-dim vector for each position (0..63)
+        # A second lookup table that creates a 128-number vector for every possible position in a sentence, 
+        # from position 0 up to 63
+        # instead of looking at words one by one, look at the whole sentence and find similarities
         self.position_embedding = nn.Embedding(max_seq_len, d_model)
+
+        # A regularization layer (dropout=0.1) that randomly turns off 10% of the numbers during training.
+        # prevents the model from memorizing exact training sentences and forces it to learn general patterns.
         self.dropout = nn.Dropout(dropout)
 
-        # 3. Transformer encoder layers (self-attention + feed-forward)
+        # Transformer encoder layers (self-attention + feed-forward)
+        # This is where self-attention happens—every word in the sentence 
+        # compares itself with every other word to understand context
         encoder_layer = nn.TransformerEncoderLayer(
             d_model=d_model,
             nhead=nhead,
@@ -35,6 +44,12 @@ class Encoder(nn.Module):
             encoder_layer,
             num_layers=num_encoder_layers,
         )
+
+    # check length
+    # generate position numbers so we know the position of each token (word)
+    # Combine word meaning + word order
+    # Run self-attention and ignore padding
+
 
     def forward(
         self,
