@@ -4,8 +4,9 @@ import torch
 
 from src.decoder import Decoder
 from src.encoder import Encoder
-from src.train import compute_loss, shift_target, train_step
+from src.train import compute_loss, shift_target, train_step, make_dataloader
 from src.transformer import Seq2SeqTransformer
+from src import config
 
 PAD_ID = 0
 BOS_ID = 2
@@ -14,7 +15,9 @@ VOCAB_SIZE = 50
 
 
 def make_model():
-    return Seq2SeqTransformer(VOCAB_SIZE, PAD_ID, Encoder(VOCAB_SIZE), Decoder(VOCAB_SIZE))
+    return Seq2SeqTransformer(
+        VOCAB_SIZE, PAD_ID, Encoder(VOCAB_SIZE), Decoder(VOCAB_SIZE)
+    )
 
 
 def make_batch():
@@ -81,3 +84,23 @@ def test_train_step_updates_weights():
         if parameter.grad is not None:
             assert torch.isfinite(parameter.grad).all()
     assert not torch.equal(weights_before, model.output_projection.weight)
+
+
+def test_make_dataloader_batches(monkeypatch):
+    monkeypatch.setattr(config, "batch_size", 2)
+    encoded_pairs = [
+        ([10, 11, EOS_ID], [BOS_ID, 20, EOS_ID]),
+        ([12, EOS_ID], [BOS_ID, 21, 22, EOS_ID]),
+        ([13, 14, 15, EOS_ID], [BOS_ID, 23, EOS_ID]),
+        ([16, EOS_ID], [BOS_ID, 24, EOS_ID]),
+        ([17, 18, EOS_ID], [BOS_ID, 25, 26, EOS_ID]),
+    ]
+
+    batches = list(make_dataloader(encoded_pairs, PAD_ID, shuffle=False))
+
+    assert len(batches) == 3
+    src_tokens, tgt_tokens = batches[0]
+    assert src_tokens.shape == (2, 3)
+    assert tgt_tokens.shape == (2, 4)
+    assert src_tokens.dtype == torch.long
+    assert batches[-1][0].shape[0] == 1

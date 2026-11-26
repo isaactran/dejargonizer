@@ -11,6 +11,7 @@ from src.encoder import Encoder
 from src.tokenizer_utils import get_vocab_info, load_tokenizer, train_tokenizer
 from src.translate import greedy_decode
 from src.transformer import Seq2SeqTransformer
+from torch.utils.data import DataLoader
 
 
 def shift_target(tgt_tokens):
@@ -40,6 +41,15 @@ def train_step(model, optimizer, src_tokens, tgt_tokens, pad_id):
     loss.backward()
     optimizer.step()
     return loss.item()
+
+
+def make_dataloader(encoded_pairs, pad_id, shuffle):
+    return DataLoader(
+        encoded_pairs,
+        batch_size=config.batch_size,
+        shuffle=shuffle,
+        collate_fn=lambda batch: collate_batch(batch, pad_id),
+    )
 
 
 def run_ten_pair_experiment(

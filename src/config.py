@@ -7,3 +7,6 @@ dropout = 0.1
 max_seq_len = 64
 batch_first = True
 learning_rate = 0.001
+batch_size = 32
+num_epochs = 50
+patience = 5
