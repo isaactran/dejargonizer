@@ -52,6 +52,26 @@ def make_dataloader(encoded_pairs, pad_id, shuffle):
     )
 
 
+def evaluate_loss(model, dataloader, pad_id, device="cpu"):
+    model.eval()
+    total_loss = 0.0
+    num_batches = 0
+
+    with torch.no_grad():
+        for src_tokens, tgt_tokens in dataloader:
+            src_tokens = src_tokens.to(device)
+            tgt_tokens = tgt_tokens.to(device)
+
+            tgt_input_tokens, tgt_output_tokens = shift_target(tgt_tokens)
+            logits = model(src_tokens, tgt_input_tokens)
+
+            loss = compute_loss(logits, tgt_output_tokens, pad_id)
+
+            total_loss += loss.item()
+            num_batches += 1
+    return total_loss / num_batches
+
+
 def run_ten_pair_experiment(
     pairs_path="data/ten_pairs.jsonl",
     results_path="results/ten_pairs_experiment.txt",

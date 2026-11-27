@@ -4,7 +4,13 @@ import torch
 
 from src.decoder import Decoder
 from src.encoder import Encoder
-from src.train import compute_loss, shift_target, train_step, make_dataloader
+from src.train import (
+    compute_loss,
+    shift_target,
+    train_step,
+    make_dataloader,
+    evaluate_loss,
+)
 from src.transformer import Seq2SeqTransformer
 from src import config
 
@@ -104,3 +110,15 @@ def test_make_dataloader_batches(monkeypatch):
     assert tgt_tokens.shape == (2, 4)
     assert src_tokens.dtype == torch.long
     assert batches[-1][0].shape[0] == 1
+
+
+def test_evaluate_loss_does_not_change_weights():
+    model = make_model()
+    weights_before = model.output_projection.weight.clone()
+
+    dataloader = [make_batch()]
+    loss = evaluate_loss(model, dataloader, PAD_ID)
+
+    assert math.isfinite(loss)
+    assert torch.equal(weights_before, model.output_projection.weight)
+    assert not model.training
