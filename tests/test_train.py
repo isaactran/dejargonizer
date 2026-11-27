@@ -1,3 +1,9 @@
+import json
+import src.train as train_module
+from src.checkpoint import load_checkpoint
+from src.tokenizer_utils import train_tokenizer
+from tests.test_tokenizer_utils import FAKE_PAIRS
+from src.train import train_model
 import math
 
 import torch
@@ -122,3 +128,67 @@ def test_evaluate_loss_does_not_change_weights():
     assert math.isfinite(loss)
     assert torch.equal(weights_before, model.output_projection.weight)
     assert not model.training
+
+
+def write_training_files(tmp_path):
+    train_path = tmp_path / "train.jsonl"
+    validation_path = tmp_path / "validation.jsonl"
+
+    with open(validation_path, "w", encoding="utf-8") as f:
+        for pair in FAKE_PAIRS[:8]:
+            f.write(json.dumps(pair) + "\n")
+
+    with open(train_path, "w", encoding="utf-8") as f:
+        for pair in FAKE_PAIRS[8:]:
+            f.write(json.dumps(pair) + "\n")
+
+    train_tokenizer(str(train_path), str(tmp_path / "tokenizer"), vocab_size=4000)
+    return str(train_path), str(validation_path), str(tmp_path / "tokenizer.model")
+
+
+def test_train_model_saves_checkpoint_and_log(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "num_epochs", 2)
+    train_path, validation_path, tokenizer_path = write_training_files(tmp_path)
+    log_path = tmp_path / "results" / "log.csv"
+
+    train_model(
+        train_path,
+        validation_path,
+        tokenizer_path,
+        str(tmp_path / "checkpoints"),
+        str(log_path),
+    )
+
+    lines = log_path.read_text().splitlines()
+
+    assert lines[0] == "epoch,train_loss,val_loss"
+    assert len(lines) == 3
+
+    _, _, info = load_checkpoint(str(tmp_path / "checkpoints"))
+    assert info["training"]["epoch"] in (1, 2)
+
+
+def test_train_model_stops_early(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "num_epochs", 10)
+    monkeypatch.setattr(config, "patience", 2)
+
+    # Replace evaluate_loss returns with fake losses
+    fake_losses = iter([3.0, 2.0, 2.5, 2.6, 2.7, 2.8])
+    monkeypatch.setattr(train_module, "evaluate_loss", lambda *args: next(fake_losses))
+
+    train_path, validation_path, tokenizer_path = write_training_files(tmp_path)
+    log_path = tmp_path / "results" / "log.csv"
+
+    best = train_model(
+        train_path,
+        validation_path,
+        tokenizer_path,
+        str(tmp_path / "checkpoints"),
+        str(log_path),
+    )
+    lines = log_path.read_text().splitlines()
+
+    assert len(lines) == 5
+    assert best == 2.0
+    _, _, info = load_checkpoint(str(tmp_path / "checkpoints"))
+    assert info["training"]["epoch"] == 2

@@ -79,8 +79,12 @@ def train_model(
     tokenizer_path,
     checkpoint_dir="checkpoints",
     log_path="results/training_log.csv",
-    device="cpu",
+    device=None,
 ):
+    # use GPU to train if available
+    if device is None:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"Training on {device}")
     # -- Setup --
     torch.manual_seed(0)
 
