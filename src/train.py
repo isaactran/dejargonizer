@@ -1,3 +1,4 @@
+import argparse
 import os
 import tempfile
 
@@ -222,4 +223,21 @@ def run_ten_pair_experiment(
 
 
 if __name__ == "__main__":
-    run_ten_pair_experiment()
+    parser = argparse.ArgumentParser(description="Train the dejargonizer.")
+    parser.add_argument(
+        "mode",
+        choices=["train", "ten-pairs"],
+        help="train: full dataset; ten-pairs: 10-pair memorization check",
+    )
+    args = parser.parse_args()
+
+    if args.mode == "ten-pairs":
+        run_ten_pair_experiment()
+    else:
+        train_model(
+            "data/train.jsonl",
+            "data/validation.jsonl",
+            "data/tokenizer.model",
+            checkpoint_dir="checkpoints/dejargonizer",
+            log_path="results/dejargonizer_log.csv",
+        )
