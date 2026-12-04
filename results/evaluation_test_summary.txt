@@ -1,0 +1,41 @@
+Data file: data/test.jsonl
+Pairs scored: 6814
+Checkpoint: epoch 22, val_loss 2.815593974691042
+Runtime: 752.1 seconds total, 0.110 seconds per pair
+
+Readability (higher reading_ease = easier, lower dale_chall = easier)
+metric             original   reference       model
+reading_ease        30.4239     47.0512     50.5048
+dale_chall          12.1653     11.8826     11.4363
+
+Similarity to the reference (higher = closer)
+metric                  copy input       model
+chrf                       45.4153     36.9870
+bleu                       19.6886     16.1196
+
+Worst 5 predictions by chrF:
+
+source:     A preempted job can be resumed at any time.
+reference:  An interrupted task can start over whenever needed.
+prediction: Against job of jobing is possible.
+chrF: 6.56
+
+source:     It was previously known that PSPACE, and hence BPP is Turing-reducible to R_K.
+reference:  It was already established that BPP connects to R_K through standard logic.
+prediction: The old version of the PSPACE-reP is Turing-reP.
+chrF: 8.72
+
+source:     Therefore it is harder than termination of individual terms.
+reference:  So ending distinct segments is tougher than terminating every single item.
+prediction: Thus, the problem falls from one another.
+chrF: 8.92
+
+source:     A preempted job can be resumed at any time.
+reference:  You may restart a stopped job at any moment.
+prediction: Against job of jobing is possible.
+chrF: 9.22
+
+source:     We have taken Assamese language to check the grammars of the input sentence.
+reference:  Our team used the Assamese language to verify the grammar of the provided sentence.
+prediction: We have taken to check how the text is.
+chrF: 9.44
