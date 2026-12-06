@@ -1,7 +1,7 @@
 Data file: data/test.jsonl
 Pairs scored: 6814
 Checkpoint: epoch 22, val_loss 2.815593974691042
-Runtime: 752.1 seconds total, 0.110 seconds per pair
+Runtime: 2676.7 seconds total, 0.393 seconds per pair
 
 Readability (higher reading_ease = easier, lower dale_chall = easier)
 metric             original   reference       model
@@ -12,6 +12,9 @@ Similarity to the reference (higher = closer)
 metric                  copy input       model
 chrf                       45.4153     36.9870
 bleu                       19.6886     16.1196
+bertscore_precision         0.5523      0.4862
+bertscore_recall            0.6240      0.4790
+bertscore_f1                0.5882      0.4830
 
 Worst 5 predictions by chrF:
 

@@ -30,17 +30,24 @@ def readability_scores(text):
     }
 
 
-def similarity_scores(output, reference, bertscorer=None):
-    scores = {
+def similarity_scores(output, reference):
+    return {
         "chrf": CHRF_METRIC.sentence_score(output, [reference]).score,
         "bleu": BLEU_METRIC.sentence_score(output, [reference]).score,
     }
-    if bertscorer is not None:
-        precision, recall, f1 = bertscorer.score([output], [reference])
-        scores["bertscore_precision"] = precision.item()
-        scores["bertscore_recall"] = recall.item()
-        scores["bertscore_f1"] = f1.item()
-    return scores
+
+
+def bertscore_scores(outputs, references, bertscorer):
+    # Scoring all sentences in one call lets BERTScore run them in batches, which is much faster.
+    precision, recall, f1 = bertscorer.score(outputs, references)
+    return [
+        {
+            "bertscore_precision": p.item(),
+            "bertscore_recall": r.item(),
+            "bertscore_f1": f.item(),
+        }
+        for p, r, f in zip(precision, recall, f1)
+    ]
 
 
 def average(score_list):
@@ -58,15 +65,23 @@ def evaluate_pairs(model, tokenizer, pairs, bertscorer=None):
                 "prediction": prediction,
                 "model": {
                     **readability_scores(prediction),
-                    **similarity_scores(prediction, pair["target"], bertscorer),
+                    **similarity_scores(prediction, pair["target"]),
                 },
                 "copy_input": {
                     **readability_scores(pair["source"]),
-                    **similarity_scores(pair["source"], pair["target"], bertscorer),
+                    **similarity_scores(pair["source"], pair["target"]),
                 },
                 "reference": readability_scores(pair["target"]),
             }
         )
+
+    if bertscorer is not None:
+        references = [row["target"] for row in rows]
+        model_scores = bertscore_scores([row["prediction"] for row in rows], references, bertscorer)
+        copy_scores = bertscore_scores([row["source"] for row in rows], references, bertscorer)
+        for row, model_score, copy_score in zip(rows, model_scores, copy_scores):
+            row["model"].update(model_score)
+            row["copy_input"].update(copy_score)
     return rows
 
 
